@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>Settings</title></head>
+<body>
+<h2>Meta App Settings</h2>
+<a href="/leads">View Leads</a> | <a href="/logout">Logout</a>
+<form method="post">
+    {% for key, label in [
+        ('account_name', 'Account Name'),
+        ('meta_app_name', 'Meta App Name'),
+        ('page_id', 'Page ID'),
+        ('app_id', 'App ID'),
+        ('user_access_token', 'User Access Token'),
+        ('page_access_token', 'Page Access Token'),
+        ('system_user_token', 'System User Token'),
+        ('verify_token', 'Token Verification Code')
+    ] %}
+    <label>{{ label }}:</label><br>
+    <input name="{{ key }}" value="{{ settings[key] }}" style="width:500px"><br><br>
+    {% endfor %}
+    <button type="submit">Save</button>
+</form>
+{% with messages = get_flashed_messages() %}
+  {% for m in messages %}<p style="color:green">{{ m }}</p>{% endfor %}
+{% endwith %}
+</body>
+</html>
