@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Login</title></head>
+<body>
+<h2>Admin Login</h2>
+<form method="post">
+    <input name="username" placeholder="Username" required><br><br>
+    <input name="password" type="password" placeholder="Password" required><br><br>
+    <button type="submit">Login</button>
+</form>
+{% with messages = get_flashed_messages() %}
+  {% for m in messages %}<p style="color:red">{{ m }}</p>{% endfor %}
+{% endwith %}
+</body>
+</html>
