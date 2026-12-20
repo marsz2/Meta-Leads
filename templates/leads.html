@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><title>Leads</title></head>
+<body>
+<h2>Meta Leads</h2>
+<a href="/">Settings</a> | <a href="/logout">Logout</a>
+
+<form method="post" action="/fetch-leads">
+    <label>Form IDs (comma-separated):</label><br>
+    <input name="form_ids" placeholder="123456789,987654321" style="width:400px" required>
+    <button type="submit">Fetch Leads</button>
+</form>
+
+<br>
+<a href="/export-csv">Download CSV</a>
+
+{% with messages = get_flashed_messages() %}
+  {% for m in messages %}<p style="color:blue">{{ m }}</p>{% endfor %}
+{% endwith %}
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Lead ID</th><th>Form ID</th><th>Created</th><th>Field Data</th>
+    </tr>
+    {% for lead in leads %}
+    <tr>
+        <td>{{ lead.lead_id }}</td>
+        <td>{{ lead.form_id }}</td>
+        <td>{{ lead.created_time }}</td>
+        <td style="max-width:500px;word-break:break-all">{{ lead.field_data }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
